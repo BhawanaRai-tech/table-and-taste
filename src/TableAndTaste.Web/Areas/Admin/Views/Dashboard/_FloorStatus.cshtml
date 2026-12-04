@@ -1,0 +1,35 @@
+@model IReadOnlyList<FloorZone>
+
+<div class="tt-card h-100">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Dining floor</h2>
+            <p class="card-subtitle">Live table occupancy</p>
+        </div>
+        <span class="tt-status is-seated">Service Open</span>
+    </div>
+    <div class="card-body">
+        <ul class="tt-zone-list">
+            @foreach (var zone in Model)
+            {
+                var percent = zone.Total > 0 ? (int)Math.Round((double)zone.Occupied / zone.Total * 100) : 0;
+                var tone = zone.Tone == "is-Open" ? string.Empty : zone.Tone;
+                var state = zone.Tone == "is-busy" ? "Nearly full" : zone.Tone == "is-good" ? "Comfortable" : "Open";
+                <li>
+                    <div class="tt-zone-head">
+                        <strong>@zone.Name</strong>
+                        <span>@zone.Occupied / @zone.Total · @state</span>
+                    </div>
+                    <div class="tt-progress" role="progressbar" aria-label="@zone.Name occupancy" aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100">
+                        <div class="tt-progress-bar @tone" style="width:@(percent)%"></div>
+                    </div>
+                </li>
+            }
+        </ul>
+        <div class="tt-floor-foot">
+            <span><i></i> Comfortable</span>
+            <span><i class="is-Open"></i> Open</span>
+            <span><i class="is-busy"></i> Nearly full</span>
+        </div>
+    </div>
+</div>

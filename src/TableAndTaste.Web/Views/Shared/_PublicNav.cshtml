@@ -1,0 +1,42 @@
+@{
+    var navSolid = ViewData["NavSolid"] as bool? ?? false;
+}
+<header class="public-nav @(navSolid ? "is-solid" : string.Empty)" data-public-nav>
+    <div class="container-xl">
+        <div class="public-nav-inner">
+            <a class="public-brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Table and Taste home">
+                <span class="public-brand-mark" aria-hidden="true">T&amp;T</span>
+                <span class="public-brand-copy">
+                    <span class="public-brand-name">Table &amp; Taste</span>
+                    <span class="public-brand-tag">Nepali kitchen · Birtamode</span>
+                </span>
+            </a>
+
+            <nav class="public-nav-links d-none d-lg-flex" aria-label="Primary">
+                <a class="public-nav-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="menu">Menu</a>
+                <a class="public-nav-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="story">Our story</a>
+                <a class="public-nav-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="private-dining">Private dining</a>
+                <a class="public-nav-link" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="visit">Visit</a>
+            </nav>
+
+            <div class="public-nav-actions">
+                <a class="public-login d-none d-sm-inline-flex" asp-area="" asp-controller="Account" asp-action="Login">Staff login</a>
+                <a class="nav-reserve" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="visit">
+                    Book a table
+                    <partial name="_Icon" model="@("calendar-plus")" />
+                </a>
+                <button class="public-menu-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#publicMenu" aria-controls="publicMenu" aria-expanded="false" aria-label="Open navigation">
+                    <partial name="_Icon" model="@("menu-2")" />
+                </button>
+            </div>
+        </div>
+
+        <div class="collapse public-mobile-menu d-lg-none" id="publicMenu">
+            <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="menu">Menu <partial name="_Icon" model="@("chevron-right")" /></a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="story">Our story <partial name="_Icon" model="@("chevron-right")" /></a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="private-dining">Private dining <partial name="_Icon" model="@("chevron-right")" /></a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="visit">Visit <partial name="_Icon" model="@("chevron-right")" /></a>
+            <a asp-area="" asp-controller="Account" asp-action="Login">Staff login <partial name="_Icon" model="@("chevron-right")" /></a>
+        </div>
+    </div>
+</header>
