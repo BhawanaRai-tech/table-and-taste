@@ -1,0 +1,47 @@
+@{
+    ViewData["UseDashboardTheme"] = true;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <partial name="_TablerHead" />
+    <link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="dashboard-theme">
+    <a class="tt-skip-link" href="#dashboard-content">Skip to dashboard content</a>
+    <partial name="_IconSprite" />
+
+    <div class="page">
+        <partial name="_DashboardSidebar" />
+
+        <div class="page-wrapper">
+            <partial name="_DashboardTopbar" />
+
+            <div class="page-body" id="dashboard-content">
+                <div class="container-xl">
+                    @RenderBody()
+                </div>
+            </div>
+
+            <footer class="footer footer-transparent d-print-none">
+                <div class="container-xl">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md">
+                            &copy; <span data-current-year>2026</span> Table &amp; Taste · Staff desk prototype
+                        </div>
+                        <div class="col-12 col-md-auto mt-2 mt-md-0">
+                            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <span class="mx-1">·</span>`r`n                            <a asp-area="" asp-controller="Home" asp-action="Index">Public site</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <partial name="_TablerScripts" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

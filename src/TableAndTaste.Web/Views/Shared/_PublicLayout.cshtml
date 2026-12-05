@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <partial name="_TablerHead" />
+    <link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="public-theme">
+    <a class="tt-skip-link" href="#main-content">Skip to content</a>
+    <partial name="_IconSprite" />
+    <partial name="_PublicNav" />
+
+    <main id="main-content">
+        @RenderBody()
+    </main>
+
+    <partial name="_PublicFooter" />
+    <partial name="_TablerScripts" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

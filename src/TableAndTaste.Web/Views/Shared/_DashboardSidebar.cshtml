@@ -1,0 +1,106 @@
+@inject Microsoft.AspNetCore.Authorization.IAuthorizationService AuthorizationService
+@{
+    var canViewStaff = User.Identity?.IsAuthenticated == true &&
+        (await AuthorizationService.AuthorizeAsync(User, Permissions.Organization.UsersRead)).Succeeded;
+}
+<aside class="navbar navbar-vertical navbar-expand-lg tt-sidebar" data-bs-theme="dark" aria-label="Staff navigation">
+    <div class="container-fluid">
+        <a class="tt-sidebar-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" aria-label="Table and Taste staff dashboard">
+            <span class="tt-sidebar-mark" aria-hidden="true">T&amp;T</span>
+            <span class="tt-sidebar-brand-copy">
+                <span class="tt-sidebar-brand-name">Table &amp; Taste</span>
+                <span class="tt-sidebar-brand-tag">Staff desk · Birtamode</span>
+            </span>
+        </a>
+
+        <div class="collapse navbar-collapse" id="sidebar-menu">
+            <div class="tt-sidebar-scroll">
+                <div class="tt-sidebar-section">Workspace</div>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" aria-current="page">
+                            <partial name="_Icon" model="@("layout-dashboard")" />
+                            Overview
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <partial name="_Icon" model="@("calendar-event")" />
+                            Reservations
+                            <span class="tt-nav-badge">6</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <partial name="_Icon" model="@("armchair")" />
+                            Dining floor
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <partial name="_Icon" model="@("shopping-cart")" />
+                            Orders
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <partial name="_Icon" model="@("tools-kitchen-2")" />
+                            Menu &amp; kitchen
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="tt-sidebar-section">Manage</div>
+                <ul class="navbar-nav">
+                    @if (canViewStaff)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Staff" asp-action="Index">
+                                <partial name="_Icon" model="@("user-plus")" />
+                                Staff &amp; access
+                            </a>
+                        </li>
+                    }
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <partial name="_Icon" model="@("users")" />
+                            Guests
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <partial name="_Icon" model="@("chart-bar")" />
+                            Reports
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <partial name="_Icon" model="@("settings")" />
+                            Settings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                            <partial name="_Icon" model="@("world")" />
+                            View public site
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="tt-sidebar-signout">
+                            <button type="submit" class="nav-link tt-signout-button">
+                                <partial name="_Icon" model="@("logout")" />
+                                Sign out
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+
+                <div class="tt-sidebar-card">
+                    <partial name="_Icon" model="@("sparkles")" />
+                    <strong>Demo mode</strong>
+                    <p>Sample service figures and guests for Table &amp; Taste, Birtamode. Live bookings and billing are not connected yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</aside>

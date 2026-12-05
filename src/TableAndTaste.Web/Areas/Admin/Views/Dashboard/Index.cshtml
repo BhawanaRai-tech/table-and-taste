@@ -1,0 +1,66 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Overview";
+}
+
+<div class="tt-demo-banner">
+    <div>
+        <partial name="_Icon" model="@("sparkles")" />
+        <span><strong>Demo data.</strong> This staff desk shows sample service figures and guests for Table &amp; Taste, Birtamode.</span>
+    </div>
+    <a asp-area="" asp-controller="Home" asp-action="Index">View public site</a>
+</div>
+
+<div class="tt-page-head">
+    <div>
+        <span class="tt-eyebrow mb-2">@Model.ServiceDate</span>
+        <h1>Namaste, @Model.GreetingName.</h1>
+        <p>@Model.ServiceNote · @Model.Reservations.Sum(r => r.PartySize) guests expected today</p>
+    </div>
+    <div class="tt-page-actions">
+        <a class="tt-btn" href="#">
+            <partial name="_Icon" model="@("receipt")" />
+            Export summary
+        </a>
+        <a class="tt-btn tt-btn-primary" href="#">
+            <partial name="_Icon" model="@("calendar-plus")" />
+            New reservation
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    @foreach (var stat in Model.Stats)
+    {
+        <div class="col-12 col-sm-6 col-xl-3">
+            <partial name="_StatCard" model="stat" />
+        </div>
+    }
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-xl-8">
+        <partial name="_RevenueChart" model="Model.RevenueBars" />
+    </div>
+    <div class="col-12 col-xl-4">
+        <partial name="_FloorStatus" model="Model.FloorZones" />
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-xl-8">
+        <partial name="_ReservationTable" model="Model.Reservations" />
+    </div>
+    <div class="col-12 col-xl-4">
+        <partial name="_PopularDishes" model="Model.PopularDishes" />
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-xl-7">
+        <partial name="_ActivityFeed" model="Model.Activity" />
+    </div>
+    <div class="col-12 col-xl-5">
+        <partial name="_QuickActions" model="Model.QuickActions" />
+    </div>
+</div>

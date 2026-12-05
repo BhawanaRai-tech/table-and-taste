@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <partial name="_TablerHead" />
+    <link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="auth-theme">
+    <a class="tt-skip-link" href="#auth-content">Skip to form</a>
+    <partial name="_IconSprite" />
+
+    <main class="auth-shell" id="auth-content">
+        <section class="auth-visual" aria-label="Table and Taste">
+            <a class="public-brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Table and Taste home">
+                <span class="public-brand-mark" aria-hidden="true">T&amp;T</span>
+                <span class="public-brand-copy">
+                    <span class="public-brand-name">Table &amp; Taste</span>
+                    <span class="public-brand-tag">Nepali kitchen · Birtamode</span>
+                </span>
+            </a>
+
+            <div class="auth-visual-copy">
+                <blockquote>“Good food begins with a warm welcome.”</blockquote>
+                <p>The staff console brings today's bookings, table status, and service notes into one calm view.</p>
+            </div>
+
+            <div class="auth-visual-meta">
+                <span>Birtamode · Jhapa</span>
+                <span>Staff console</span>
+                <span>Prototype build</span>
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-panel-top">
+                <a class="auth-panel-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="public-brand-mark" aria-hidden="true">T&amp;T</span>
+                    Table &amp; Taste
+                </a>
+                <a class="auth-back" asp-area="" asp-controller="Home" asp-action="Index">
+                    Back to site
+                    <partial name="_Icon" model="@("arrow-right")" />
+                </a>
+            </div>
+
+            <div class="auth-panel-inner">
+                @RenderBody()
+            </div>
+
+            <div class="auth-panel-bottom">
+                <span>&copy; <span data-current-year>2026</span> Table &amp; Taste</span>
+                <span><a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a> · <a href="mailto:hello@tableandtaste.example">Need help?</a></span>
+            </div>
+        </section>
+    </main>
+
+    <partial name="_TablerScripts" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

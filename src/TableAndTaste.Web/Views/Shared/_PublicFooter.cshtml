@@ -1,0 +1,73 @@
+<footer class="public-footer">
+    <div class="container-xl">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="public-brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Table and Taste home">
+                    <span class="public-brand-mark" aria-hidden="true">T&amp;T</span>
+                    <span class="public-brand-copy">
+                        <span class="public-brand-name">Table &amp; Taste</span>
+                        <span class="public-brand-tag">Nepali kitchen · Birtamode</span>
+                    </span>
+                </a>
+                <p class="footer-copy">Momo, thali, chowmein, and warm Nepali hospitality in the heart of Birtamode.</p>
+                <div class="footer-socials">
+                    <a class="footer-social" href="#" aria-label="Instagram profile coming soon" title="Instagram profile coming soon">
+                        <partial name="_Icon" model="@("brand-instagram")" />
+                    </a>
+                    <a class="footer-social" href="#" aria-label="Facebook profile coming soon" title="Facebook profile coming soon">
+                        <partial name="_Icon" model="@("brand-facebook")" />
+                    </a>
+                    <a class="footer-social" href="#" aria-label="WhatsApp contact coming soon" title="WhatsApp contact coming soon">
+                        <partial name="_Icon" model="@("brand-whatsapp")" />
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Explore</h2>
+                <ul class="footer-links">
+                    <li><a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="menu">Menu</a></li>
+                    <li><a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="story">Our story</a></li>
+                    <li><a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="private-dining">Private dining</a></li>
+                    <li><a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="visit">Visit us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Staff</h2>
+                <ul class="footer-links">
+                    <li><a asp-area="" asp-controller="Account" asp-action="Login">Staff login</a></li>
+                    <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Demo dashboard</a></li>
+                    <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Find us</h2>
+                <ul class="footer-contact">
+                    <li>
+                        <partial name="_Icon" model="@("map-pin")" />
+                        <span>Main Road, Birtamode-05<br />Jhapa, Nepal</span>
+                    </li>
+                    <li>
+                        <partial name="_Icon" model="@("phone")" />
+                        <a href="tel:+97723000000">+977 23-000000</a>
+                    </li>
+                    <li>
+                        <partial name="_Icon" model="@("mail")" />
+                        <a href="mailto:hello@tableandtaste.example">hello@tableandtaste.example</a>
+                    </li>
+                    <li>
+                        <partial name="_Icon" model="@("clock")" />
+                        <span>Open daily · 10am – 9pm</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; <span data-current-year>2026</span> Table &amp; Taste. All rights reserved.</span>
+            <span>A fictional restaurant prototype built with ASP.NET Core.</span>
+        </div>
+    </div>
+</footer>

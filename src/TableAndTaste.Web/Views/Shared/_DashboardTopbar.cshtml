@@ -1,0 +1,68 @@
+@{
+    var pageTitle = ViewData["Title"] as string ?? "Overview";
+    var fullName = User.FindFirstValue(AppClaimTypes.FullName)
+        ?? User.Identity?.Name
+        ?? "Staff member";
+    var initials = string.Concat(fullName
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(part => char.ToUpperInvariant(part[0])));
+    var roleName = User.FindAll(ClaimTypes.Role).Select(claim => claim.Value).FirstOrDefault() ?? "Staff";
+    var roleLabel = roleName switch
+    {
+        Roles.RestaurantOwnerAdmin => "Owner / Admin",
+        Roles.PlatformSuperAdmin => "Platform Admin",
+        Roles.RegionalManager => "Regional Manager",
+        Roles.BranchManager => "Branch Manager",
+        Roles.KitchenStaff => "Kitchen Staff",
+        Roles.Receptionist => "Receptionist",
+        Roles.Waiter => "Waiter",
+        Roles.Cashier => "Cashier",
+        Roles.Accountant => "Accountant",
+        Roles.Auditor => "Auditor",
+        _ => roleName
+    };
+}
+<header class="navbar navbar-expand-md tt-topbar">
+    <div class="container-xl">
+        <button class="tt-topbar-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="Toggle staff navigation">
+            <partial name="_Icon" model="@("menu-2")" />
+        </button>
+
+        <div class="tt-topbar-title">
+            <span>Staff desk · Birtamode</span>
+            <strong>@pageTitle</strong>
+        </div>
+
+        <div class="tt-topbar-actions">
+            <label class="tt-topbar-search">
+                <partial name="_Icon" model="@("search")" />
+                <span class="visually-hidden">Search reservations and guests</span>
+                <input type="search" placeholder="Search guests, tables..." />
+            </label>
+
+            <button class="tt-icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+                <svg class="icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <use href="#tt-icon-moon"></use>
+                </svg>
+                <svg class="icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <use href="#tt-icon-sun"></use>
+                </svg>
+            </button>
+
+            <a class="tt-icon-btn" href="#" aria-label="Notifications">
+                <partial name="_Icon" model="@("bell")" />
+                <span class="tt-dot" aria-hidden="true"></span>
+            </a>
+
+            <a class="tt-user-chip" href="#">
+                <span class="tt-user-avatar">@initials</span>
+                <span class="tt-user-copy">
+                    <strong>@fullName</strong>
+                    <span>@roleLabel</span>
+                </span>
+                <partial name="_Icon" model="@("chevron-down")" />
+            </a>
+        </div>
+    </div>
+</header>

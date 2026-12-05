@@ -1,0 +1,38 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something went wrong";
+    ViewData["NavSolid"] = true;
+}
+
+<section class="page-hero">
+    <div class="container-xl">
+        <span class="tt-eyebrow tt-eyebrow-light">A small hiccup</span>
+        <h1>Something went wrong.</h1>
+        <p>We could not finish that request. Please try again, or head back to the dining room.</p>
+    </div>
+</section>
+
+<section class="page-content">
+    <div class="container-xl">
+        <div class="error-panel">
+            <span class="error-code">Table &amp; Taste</span>
+            <h1>An unexpected error occurred.</h1>
+            <p class="tt-muted">The kitchen is still open, but this page needs a moment. Try the home page or come back in a little while.</p>
+
+            @if (Model.ShowRequestId)
+            {
+                <p class="tt-muted mb-4">
+                    <strong>Request ID:</strong> <code>@Model.RequestId</code>
+                </p>
+            }
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn-tt-primary" asp-area="" asp-controller="Home" asp-action="Index">
+                    Back to home
+                    <partial name="_Icon" model="@("arrow-right")" />
+                </a>
+                <a class="btn-tt-dark" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="visit">Contact us</a>
+            </div>
+        </div>
+    </div>
+</section>

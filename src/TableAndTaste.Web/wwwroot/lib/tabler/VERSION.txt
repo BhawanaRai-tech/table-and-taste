@@ -1,0 +1,21 @@
+Tabler Core
+===========
+
+Pinned version : 1.8.1
+Official source: https://github.com/tabler/tabler
+npm package    : https://www.npmjs.com/package/@tabler/core
+CDN reference  : https://cdn.jsdelivr.net/npm/@tabler/core@1.8.1/
+License        : MIT (see LICENSE in this folder)
+
+Local files copied from the official compiled package:
+
+- dist/css/tabler.min.css
+- dist/css/tabler-marketing.min.css
+- dist/js/tabler.min.js
+- dist/js/tabler-theme.min.js
+
+Bootstrap 5 and Popper are bundled inside the Tabler CSS/JS files above.
+Do not load Bootstrap separately.
+
+To upgrade, download the new official package, replace these files, and update
+this version file. Keep the Tabler MIT license notice in place.
