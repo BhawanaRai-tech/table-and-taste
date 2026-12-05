@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("f0ac46cf-b370-4626-913d-7e0847abe836")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("TableAndTaste.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53d42f13a37b8cafa880c25d3306654b87fe32d2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a34abb53b5d4fcdea71868118a6de391370d2d85")]
 [assembly: System.Reflection.AssemblyProductAttribute("TableAndTaste.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TableAndTaste.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
